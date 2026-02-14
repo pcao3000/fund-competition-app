@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --tv-bg: #131722;
+    --tv-panel: #1e222d;
+    --tv-border: #2a2e39;
+    --tv-text: #d1d4dc;
+    --tv-muted: #787b86;
+    --tv-up: #26a69a;
+    --tv-down: #f23645;
+  }
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply min-h-screen bg-tv-bg text-tv-text;
+  }
+}
+
+/* TradingView 風の入力・ボタン */
+@layer components {
+  .tv-input {
+    @apply w-full rounded bg-tv-panel border border-tv-border px-3 py-2.5 text-tv-text placeholder-tv-muted;
+    @apply focus:border-tv-up focus:outline-none focus:ring-1 focus:ring-tv-up;
+  }
+  .tv-btn-primary {
+    @apply w-full rounded bg-tv-up px-4 py-2.5 text-sm font-medium text-white;
+    @apply hover:bg-tv-up-hover focus:outline-none focus:ring-2 focus:ring-tv-up focus:ring-offset-2 focus:ring-offset-tv-bg disabled:opacity-50;
+  }
+  .tv-btn-ghost {
+    @apply rounded border border-tv-border bg-transparent px-4 py-2.5 text-sm font-medium text-tv-text;
+    @apply hover:border-tv-border-hover hover:bg-tv-panel focus:outline-none focus:ring-2 focus:ring-tv-border focus:ring-offset-2 focus:ring-offset-tv-bg;
+  }
+}
