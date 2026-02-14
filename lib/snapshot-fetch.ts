@@ -17,18 +17,21 @@ export type SnapshotResult = {
   fx: boolean;
 };
 
+type QuoteLike = { date?: Date; close?: number | null };
+
 /** 対象日以前で最も新しい終値を採用 */
-function pickCloseOnOrBefore(quotes: { date?: Date; close?: number }[], dateStr: string): number | undefined {
+function pickCloseOnOrBefore(quotes: QuoteLike[], dateStr: string): number | undefined {
   const targetEnd = new Date(dateStr + "T23:59:59.999Z").getTime();
   const withClose = quotes.filter((q) => q.date != null && q.close != null && q.close >= 0);
   const onOrBefore = withClose.filter((q) => new Date(q.date!).getTime() <= targetEnd);
-  if (onOrBefore.length === 0) return withClose[0]?.close;
+  if (onOrBefore.length === 0) return withClose[0]?.close ?? undefined;
   onOrBefore.sort((a, b) => new Date(b.date!).getTime() - new Date(a.date!).getTime());
-  return onOrBefore[0].close;
+  const c = onOrBefore[0].close;
+  return c != null ? c : undefined;
 }
 
 /** 指定日の終値: まず UTC 日付が一致する足を採用し、なければ対象日以前の最新終値 */
-function pickCloseForDate(quotes: { date?: Date; close?: number }[], dateStr: string): number | undefined {
+function pickCloseForDate(quotes: QuoteLike[], dateStr: string): number | undefined {
   const withClose = quotes.filter((q) => q.date != null && q.close != null && q.close >= 0);
   const exact = withClose.find((q) => new Date(q.date!).toISOString().slice(0, 10) === dateStr);
   if (exact?.close != null && exact.close >= 0) return exact.close;
